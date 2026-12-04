@@ -13,19 +13,19 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 pygame.init()                                  # Start PyGame so we can use it
 screen = pygame.display.set_mode((480, 640))   # Create a 600 by 700 pixel window
-pygame.display.set_caption("Kyla's Pioneer Clicker")  # Text shown in the window's title bar
+pygame.display.set_caption("Kyla's Dolphin Clicker")  # Text shown in the window's title bar
 font = pygame.font.Font(None, 48)              # Default font, size 48   # NEW
 clock = pygame.time.Clock()                    # Controls how fast the loop runs
 
 # Load Pete's picture. The file is 535 x 466 pixels, too big for the window,
 # so we shrink it to 300 x 261 (same shape, just smaller).
-click_img = pygame.image.load("pete.png")                       # NEW
-logo_img = pygame.image.load("Store.png")                       # NEW
+click_img = pygame.image.load("Designer (1).png")                       # NEW
+logo_img = pygame.image.load("Designer (4).png")                       # NEW
 click_img = pygame.transform.scale(click_img, (300, 300))         # NEW
 
 # A "rect" is a rectangle that holds the position and size of an image.
 # We use rects to know where to draw images and to detect mouse clicks.
-click_rect = click_img.get_rect(topleft=(110, 50))    # NEW: Pete sits near the top
+click_rect = click_img.get_rect(topleft=(100, 50))    # NEW: Pete sits near the top
 logo_rect = logo_img.get_rect(topleft=(55, 540))     # NEW: logo sits below the text
 
 # === GAME VARIABLES ===
@@ -66,11 +66,16 @@ while running:
 
     # font.render turns a string into a text image. Then we blit it onto the screen.
     # The True means "smooth the edges". (0, 0, 0) is black.
-    screen.blit(font.render(f"Score: {score}", True, (0, 0, 0)), (200, 360))   # NEW
-    screen.blit(font.render(f"PPC: {ppc}", True, (0, 0, 0)), (200, 400))   # NEW
-    screen.blit(font.render(f"Cost: {cost}", True, (0, 0, 0)), (200, 440))   # NEW
+    screen.blit(font.render(f"Score: {score}", True, (255, 255, 255)), (175, 400))   # NEW
+    screen.blit(font.render(f"PPC: {ppc}", True, (255, 255, 255)), (175, 440))   # NEW
+    screen.blit(font.render(f"Cost: {cost}", True, (255, 255, 255)), (175, 480))   # NEW
 
-    screen.blit(logo_img, logo_rect)                                 # NEW
+    if score < cost:
+        screen.blit(font.render("How did the ocean say bye?", True, (255, 255, 255)), (20, 520))   # NEW
+        screen.blit(font.render("It waved!", True, (255, 255, 255)), (175, 560))   # NEW
+
+    if score >= cost:                                           # NEW
+        screen.blit(logo_img, logo_rect)                                 # NEW
 
     # Tell PyGame to actually show everything we just drew this frame.
     pygame.display.flip()
@@ -78,6 +83,9 @@ while running:
     # Wait so the loop runs at most 60 frames per second.
     # Without this, the game runs as fast as your computer allows.
     clock.tick(60)
+
+    #New Function
+
 
 # When the loop ends, shut PyGame down cleanly.
 pygame.quit()
